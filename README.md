@@ -48,7 +48,7 @@ Open `index.html` in a browser, or serve the folder with any static file server.
 
 ## About me
 
-I am Anubha Pandit, a 4th-semester BTech Information Technology student at UCET, Hazaribagh, learning web development by building projects that solve real student problems.
+I am Anubha Pandit, a third-year BTech Information Technology student at UCET, Hazaribagh, learning web development by building projects that solve real student problems.
 
 ## Live portfolio
 
