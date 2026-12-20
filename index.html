@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AttendWise — a student attendance tracker that shows your attendance percentage, classes needed to reach your target, and how many classes you can safely miss.">
+  <title>AttendWise — Student Attendance Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">A real-life student problem, solved</p>
+    <h1>AttendWise</h1>
+    <p class="lead">
+      “How many classes can I miss?” “How many do I need to attend to reach 75%?”
+      AttendWise answers both questions for every subject, instantly.
+    </p>
+    <div class="overall" aria-live="polite">
+      <div>
+        <span class="overall-label">Overall attendance</span>
+        <strong id="overallPercent">0%</strong>
+      </div>
+      <div>
+        <span class="overall-label">Subjects tracked</span>
+        <strong id="subjectCount">0</strong>
+      </div>
+      <div>
+        <span class="overall-label">Subjects at risk</span>
+        <strong id="riskCount">0</strong>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="addSubjectHeading">
+      <h2 id="addSubjectHeading">Add a subject</h2>
+      <form id="subjectForm">
+        <div class="field">
+          <label for="subjectName">Subject name</label>
+          <input id="subjectName" type="text" placeholder="e.g. Database Management System" required maxlength="60">
+        </div>
+        <div class="field">
+          <label for="attended">Classes attended</label>
+          <input id="attended" type="number" min="0" step="1" placeholder="e.g. 28" required>
+        </div>
+        <div class="field">
+          <label for="total">Total classes held</label>
+          <input id="total" type="number" min="1" step="1" placeholder="e.g. 36" required>
+        </div>
+        <div class="field">
+          <label for="target">Target attendance (%)</label>
+          <input id="target" type="number" min="50" max="95" step="1" value="75" required>
+        </div>
+        <button class="primary" type="submit">Add subject</button>
+      </form>
+      <p id="formError" class="error" role="alert" hidden></p>
+    </section>
+
+    <section aria-labelledby="subjectsHeading">
+      <div class="section-heading">
+        <h2 id="subjectsHeading">Your subjects</h2>
+        <button id="resetButton" class="ghost" type="button">Restore sample subjects</button>
+      </div>
+      <div id="subjectList" class="subject-grid"></div>
+      <p id="emptyState" class="empty" hidden>No subjects yet. Add your first subject above.</p>
+    </section>
+
+    <section class="panel how">
+      <h2>How it helps</h2>
+      <ul>
+        <li><strong>Safe or at risk:</strong> see instantly whether each subject is above your target.</li>
+        <li><strong>Classes needed:</strong> if you are below target, AttendWise calculates how many upcoming classes you must attend in a row to recover.</li>
+        <li><strong>Classes you can miss:</strong> if you are above target, it calculates how many classes you can miss and still stay at or above target.</li>
+        <li><strong>One-tap updates:</strong> use “Present” and “Absent” after every class. Your data is saved in your browser.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built by Anubha Pandit, 4th-semester BTech Information Technology student at UCET, Hazaribagh.</p>
+    <p>
+      <a href="https://anubha-pandit.github.io/" target="_blank" rel="noopener noreferrer">Live portfolio</a>
+      ·
+      <a href="https://github.com/Anubha-pandit/attendance-tracker" target="_blank" rel="noopener noreferrer">Source code on GitHub</a>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
